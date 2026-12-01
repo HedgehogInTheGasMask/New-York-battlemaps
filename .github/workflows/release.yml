@@ -1,0 +1,29 @@
+name: Release module
+on:
+  release:
+    types: [published]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Подставить версию и ссылки
+        run: |
+          TAG="${{ github.event.release.tag_name }}"
+          VER="${TAG#v}"
+          REPO="${{ github.repository }}"
+          jq --arg v "$VER" --arg r "$REPO" --arg t "$TAG" '
+            .version=$v
+            | .url="https://github.com/"+$r
+            | .manifest="https://github.com/"+$r+"/releases/latest/download/module.json"
+            | .download="https://github.com/"+$r+"/releases/download/"+$t+"/module.zip"
+            | .readme="https://github.com/"+$r+"/blob/main/README.md"' module.json > m.tmp && mv m.tmp module.json
+      - name: Собрать module.zip
+        run: zip -r module.zip module.json README.md packs thumbs maps
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            module.json
+            module.zip

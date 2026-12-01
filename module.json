@@ -1,0 +1,29 @@
+{
+ "id": "nyc-2001-streets-v2",
+ "title": "NYC 2001 — Большие уличные карты (v2, без машин)",
+ "description": "Три больших стыкующихся сцены 16000×10000 px (160×100 клеток по 5 фт): жилые кварталы, коммерческий центр с парком, промзона и набережная. Бесшовно стыкуются по краям: сцена 1 → 2 → 3 слева направо.",
+ "version": "1.0.0",
+ "compatibility": {
+  "minimum": "12",
+  "verified": "13"
+ },
+ "authors": [
+  {
+   "name": "HedgehogInTheGasMask"
+  }
+ ],
+ "packs": [
+  {
+   "name": "scenes",
+   "label": "NYC 2001 Streets",
+   "path": "packs/scenes",
+   "type": "Scene",
+   "flags": {}
+  }
+ ],
+ "languages": [],
+ "url": "https://github.com/HedgehogInTheGasMask/New-York-battlemaps",
+ "manifest": "https://github.com/HedgehogInTheGasMask/New-York-battlemaps/releases/latest/download/module.json",
+ "download": "https://github.com/HedgehogInTheGasMask/New-York-battlemaps/releases/download/v1.0.0/module.zip",
+ "readme": "https://github.com/HedgehogInTheGasMask/New-York-battlemaps/blob/main/README.md"
+}
