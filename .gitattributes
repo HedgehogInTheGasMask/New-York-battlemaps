@@ -1,0 +1,7 @@
+* text=auto eol=lf
+packs/** -text
+maps/** binary
+thumbs/** binary
+*.webp binary
+*.jpg binary
+*.zip binary
